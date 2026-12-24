@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Clinic Dashboard</h1><button id="logout" class="plain" hidden>Log out</button></header>
+
+  <main class="narrow" id="loginView" hidden>
+    <form id="login" class="panel">
+      <label>Username <input name="username" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button>Log in</button>
+    </form>
+  </main>
+
+  <main id="dashboard" hidden>
+    <form id="filters" class="panel filters">
+      <label>From <input name="from" type="date"></label>
+      <label>To <input name="to" type="date"></label>
+      <label>Doctor <select name="doctor"><option value="">All</option></select></label>
+      <label>Area <select name="area"><option value="">All</option></select></label>
+      <label>Complaint <select name="complaint"><option value="">All</option></select></label>
+      <button type="button" id="clear" class="plain">Reset</button>
+    </form>
+    <p class="error" id="dashError" role="alert"></p>
+    <section class="cards">
+      <div class="panel">Patients <strong id="total">0</strong></div>
+      <div class="panel">Waiting <strong id="waiting">0</strong></div>
+      <div class="panel">Seen <strong id="seen">0</strong></div>
+    </section>
+    <section class="charts">
+      <div class="panel"><h2>Patients per day</h2><div class="chart"><canvas id="perDay"></canvas></div></div>
+      <div class="panel"><h2>Complaints</h2><div class="chart"><canvas id="perComplaint"></canvas></div></div>
+    </section>
+    <section class="panel table-wrap">
+      <h2>Queue (up to 200 rows)</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Token</th><th>Doctor</th><th>Name</th><th>Age</th><th>Area</th><th>Complaint</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/chart.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

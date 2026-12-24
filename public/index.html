@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Clinic Registration</h1></header>
+  <main class="narrow">
+    <form id="form" class="panel">
+      <label>Name <input name="name" required minlength="2" maxlength="100"></label>
+      <label>Age <input name="age" type="number" required min="0" max="120"></label>
+      <label>City <select name="city" required></select></label>
+      <label>Area <select name="area" required></select></label>
+      <label>Complaint <select name="complaint" required></select></label>
+      <p class="error" id="error" role="alert"></p>
+      <button>Get token</button>
+    </form>
+  </main>
+  <dialog id="result">
+    <p>Your doctor is <strong id="doctor"></strong></p>
+    <p>Token number</p>
+    <p class="token" id="token"></p>
+    <form method="dialog"><button>Done</button></form>
+  </dialog>
+  <script src="patient.js"></script>
+</body>
+</html>
